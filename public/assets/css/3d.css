@@ -1,0 +1,64 @@
+/* 3D Container & Perspective */
+.scene-3d {
+    perspective: 1000px;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+/* Floating Animation Styles */
+.float-element {
+    animation: float-soft 6s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+.float-delayed {
+    animation: float-soft 7s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+.float-reverse {
+    animation: float-soft-reverse 8s ease-in-out infinite;
+}
+
+@keyframes float-soft {
+    0% { transform: translateY(0) rotateX(0) rotateY(0); }
+    50% { transform: translateY(-15px) rotateX(2deg) rotateY(2deg); }
+    100% { transform: translateY(0) rotateX(0) rotateY(0); }
+}
+
+@keyframes float-soft-reverse {
+    0% { transform: translateY(0) rotateX(0) rotateY(0); }
+    50% { transform: translateY(15px) rotateX(-2deg) rotateY(-1deg); }
+    100% { transform: translateY(0) rotateX(0) rotateY(0); }
+}
+
+/* Abstract Shapes Enhancement */
+.shape {
+    transition: transform 0.2s cubic-bezier(0.1, 0.5, 0.5, 1);
+    will-change: transform;
+}
+
+/* Glassmorphism Cards with 3D feel */
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(141, 110, 99, 0.15);
+    transform: translateZ(0);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px) translateZ(10px);
+    box-shadow: 0 15px 40px 0 rgba(141, 110, 99, 0.25);
+}
+
+/* 3D Button Push Effect */
+.btn-3d {
+    transition: transform 0.1s;
+}
+
+.btn-3d:active {
+    transform: translateY(2px) scale(0.98);
+}

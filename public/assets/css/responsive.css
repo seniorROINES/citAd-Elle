@@ -1,0 +1,59 @@
+@media (max-width: 992px) {
+    .hero {
+        flex-direction: column-reverse; /* Text on top on mobile usually, but for hero visuals sometimes bottom is better. Let's stack text top. */
+        text-align: center;
+        height: auto;
+        padding-bottom: var(--spacing-lg);
+    }
+
+    .hero-content {
+        margin-top: var(--spacing-lg);
+    }
+    
+    .hero p {
+        margin: 0 auto var(--spacing-md);
+    }
+    
+    .abstract-shape {
+        width: 300px;
+        height: 300px;
+        margin: 0 auto;
+    }
+
+    .mobile-toggle {
+        display: block;
+        z-index: 1001;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background-color: var(--color-bg);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: var(--transition-smooth);
+        box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        width: 95%;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+}
